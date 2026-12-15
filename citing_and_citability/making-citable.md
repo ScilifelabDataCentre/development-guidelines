@@ -41,7 +41,7 @@ A DOI should be acquired for the code, ideally by an automated link between the 
 
 Follow these steps to acquire a DOI for your code:
 
-1. For guidance on how to set this up, follow the [instructions provided by Zenodo](https://help.zenodo.org/docs/github/), and the [instructions provided by GitHub](https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content).
+1. For guidance on how to set this up, follow the [instructions provided by Zenodo](https://help.zenodo.org/docs/vcs/enable-repository/), and the [instructions provided by GitHub](https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content).
 2. Add the Zenodo badge to the README file of your development repository.
 3. Add a [CITATION.cff file](#citationcff) to your repository, as Zenodo's autofill information is likely to be incorrect.
 
