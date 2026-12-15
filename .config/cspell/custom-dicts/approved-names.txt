@@ -10,5 +10,12 @@
 #
 # One name per line, in alphabetical order.
 # ---
+Aishling
+Awada
 Dorin
+Dulaud
+Hörtenhuber
+Lindhé
+Odén
 SciLifeLab
+Österbo
