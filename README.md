@@ -3,6 +3,7 @@
 [![DOI](https://zenodo.org/badge/1385066065.svg)](https://doi.org/10.5281/zenodo.23009236)
 [![Project Management PDF Build](https://github.com/ScilifelabDataCentre/development-guidelines/actions/workflows/pandoc.yml/badge.svg)](https://github.com/ScilifelabDataCentre/development-guidelines/actions/workflows/pandoc.yml)
 [![Prettier](https://github.com/ScilifelabDataCentre/development-guidelines/actions/workflows/prettier.yml/badge.svg?branch=main)](https://github.com/ScilifelabDataCentre/development-guidelines/actions/workflows/prettier.yml)
+[![Lychee Link Checker](https://github.com/ScilifelabDataCentre/development-guidelines/actions/workflows/lychee-main.yml/badge.svg?branch=main)](https://github.com/ScilifelabDataCentre/development-guidelines/actions/workflows/lychee-main.yml)
 
 These are our guidelines and policies for software development practices at SciLifeLab Data Centre. They serve as a starting point for any developer working with our infrastructure and codebases, helping to maintain a common understanding and level of quality across all our projects.
 
