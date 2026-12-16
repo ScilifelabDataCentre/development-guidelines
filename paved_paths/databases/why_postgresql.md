@@ -5,15 +5,15 @@ last_reviewed: 2026-12-16
 # Why PostgreSQL (including for document-style data)
 
 PostgreSQL is the default database for DC projects.
-This applies to relational data and, in most cases, to document-style (JSON) data as well.
+This applies to relational data and, in most cases, to document-oriented workloads as well.
 
 ## TL;DR
 
-1. **Relational data**: use PostgreSQL.
-2. **Document-style data**: use PostgreSQL, storing documents in `JSONB` columns. Consider a dedicated document database only if:
+1. **Relational workload**: use PostgreSQL.
+2. **Document-oriented workfload**: use PostgreSQL, unless:
    - your data has no relationships to other entities, and you are confident it never will, **or**
-   - you need write throughput or horizontal scaling beyond what a single PostgreSQL primary can handle.
-3. **Anything else**: work out your data model and access patterns first, then consult the [comparison table](./README.md).
+   - you need write throughput or high scalability beyond PostgreSQL's capabilities.
+3. **Anything else**: First assess your needs and work out your data model, then consult the [comparison table](./README.md).
 
 ## Why PostgreSQL by default
 
