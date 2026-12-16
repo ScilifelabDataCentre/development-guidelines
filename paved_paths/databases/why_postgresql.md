@@ -1,5 +1,5 @@
 ---
-last_reviewed: 2025-09-01
+last_reviewed: 2026-12-16
 ---
 
 # Why PostgreSQL should be the default database choice even for document-oriented workloads
@@ -23,7 +23,7 @@ PostgreSQL has earned its reputation as a premier relational database for severa
 - **Scalability**: PostgreSQL supports both vertical and horizontal scaling, accommodating everything from small applications to systems serving millions of users, such as [GitLab](https://docs.gitlab.com/development/architecture/) and Instagram, ensuring that performance needs are met as projects grow.
 - **Community and ecosystem**: As a mature open-source DBMS, PostgreSQL benefits from a very active and global community. This ensures continuous development, extensive documentation, and a rich ecosystem of tools and extensions like [PostGIS](https://postgis.net/), which provides geographic information capabilities for spatial data management, and [pg_partman](https://github.com/pgpartman/pg_partman), which help manage table partitioning to efficiently handle large datasets.
 - **Performance**: PostgreSQL also benefits from [advanced indexing](https://www.postgresql.org/docs/current/indexes.html) and [parallel query](https://www.postgresql.org/docs/current/parallel-query.html) execution to deliver high performance in complex workload situations.
-- **Open source**: Unlike DBMSs with restrictive licences (MongoDB, Elasticsearch, InfluxDB), PostgreSQL is fully open source.
+- **Open source**: Unlike [MongoDB](https://www.mongodb.com/legal/licensing/community-edition) ([SSPL](https://opensource.org/blog/the-sspl-is-not-an-open-source-license)), PostgreSQL uses a [permissive OSI-approved license](https://www.postgresql.org/about/licence/).
 
 ## Handling document-oriented workloads in PostgreSQL
 
