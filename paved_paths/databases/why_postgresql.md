@@ -91,7 +91,7 @@ flowchart BT
 | **Data model**         | Relational + document (`JSON/JSONB`)           | Document                                    |
 | **Query language**     | SQL + JSON operators/functions                 | MongoDB Query Language                      |
 | **Schema enforcement** | Strong (constraints/types), optional for JSONB | Flexible (schema-less, optional validation) |
-| **Main index types**   | B-tree, GIN/GiST (also for JSONB), BRIN        | Single, compound, multikey, wildcard        |
+| **Main index types**   | B-tree, GIN (also for JSONB), BRIN        | Single, compound, multikey, wildcard        |
 | **Scalability**        | Vertical, horizontal via sharding/replication  | Strong horizontal sharding                  |
 
 ## When to use document-oriented databases
