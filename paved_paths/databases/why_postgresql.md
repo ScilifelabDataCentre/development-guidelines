@@ -62,7 +62,7 @@ PostgreSQL’s `JSON`, `JSONB`, and `bytea` data types are designed for efficien
 
 Notable features include:
 
-- **Indexing**: `JSONB` supports `GIN` and `GiST` indexes for keys/values and containment queries.
+- **Indexing**: `JSONB` supports [`GIN` indexes](https://www.postgresql.org/docs/current/datatype-json.html#JSON-INDEXING) for keys/values and containment queries.
 - **Rich querying**: specific operators and functions (e.g. `->`, `->>`, `#>`, `@>`, `?`, and `jsonb_path_query`) enable deep searches and aggregations.
 - **Performance**: `JSONB` optimises storage and read operations for many workloads, but performance always depends on data shape and indexes, so design matters.
 - **Tooling and extensions**: extensions such as [ZSON](https://github.com/postgrespro/zson) and [jsquery](https://github.com/postgrespro/jsquery) further enhance compression and query capabilities for JSON documents.
