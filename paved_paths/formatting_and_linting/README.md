@@ -30,7 +30,7 @@ Formatting alternatives:
 | Python     | [Ruff](https://docs.astral.sh/ruff/), via [`ruff check`](https://docs.astral.sh/ruff/linter/) | Rust-based, faster replacement for isort and Flake8                       |              |
 | Dockerfile | [hadolint](https://github.com/hadolint/hadolint)                                              |                                                                           |              |
 | JavaScript | [ESLint](https://eslint.org/)                                                                 | Widely adopted, highly configurable, catches bugs and enforces code style |              |
-| Markdown   | [markdownlint](https://github.com/DavidAnson/markdownlint)                                    | Widely used                                                               |              |
+| Markdown   | [markdownlint](https://github.com/DavidAnson/markdownlint)                                    | Widely used, easily adopted via npm                                       |              |
 | Ruby       | [RuboCop](https://rubocop.org/)                                                               |                                                                           |              |
 | Shell      | [ShellCheck](https://www.shellcheck.net/)                                                     |                                                                           |              |
 | TypeScript | [ESLint](https://eslint.org/) + [TypeScript ESLint](https://typescript-eslint.io/)            | Widely adopted, highly configurable, catches bugs and enforces code style |              |
