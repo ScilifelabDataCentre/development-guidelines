@@ -2,7 +2,7 @@
 last_reviewed: 2026-12-16
 ---
 
-# Linting & static analysis
+# Formatting & linting
 
 The following linting tools are best used in combination with IDE plugins, git hooks, e.g. via [pre-commit](https://pre-commit.com/) or [husky](https://typicode.github.io/husky/) and with CI/CD pipelines.
 
