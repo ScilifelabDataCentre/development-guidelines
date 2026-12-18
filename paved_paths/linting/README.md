@@ -6,15 +6,26 @@ last_reviewed: 2026-12-16
 
 The following linting tools are best used in combination with IDE plugins, git hooks, e.g. via [pre-commit](https://pre-commit.com/) or [husky](https://typicode.github.io/husky/) and with CI/CD pipelines.
 
-| Purpose                 | Default Tool                                                                       | Why?                                                                      | Alternatives                                                                                                                                                  |
-| ----------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| General code formatting | [Prettier](https://prettier.io)                                                    | Widely adopted, opinionated, supports many languages                      | - [Biome](https://biomejs.dev/): Rust-based, but fewer languages supported <br> - [dprint](https://dprint.dev/): Rust-based, opt-in approach to add languages |
-| Python linting          | [ruff](https://docs.astral.sh/ruff/)                                               | Rust-based, faster successor to Black, isort and Flake8                   |                                                                                                                                                               |
-| JavaScript linting      | [ESLint](https://eslint.org/)                                                      | Widely adopted, highly configurable, catches bugs and enforces code style | [Prettier](https://prettier.io): if you only need code formatting                                                                                             |
-| Markdown linting        | [Prettier](https://prettier.io)                                                    |                                                                           | [mdlint](https://github.com/Laboratoria/mdlint)                                                                                                               |
-| HTML linting            | [Prettier](https://prettier.io)                                                    |                                                                           |                                                                                                                                                               |
-| Ruby linting            | [RuboCop](https://rubocop.org/)                                                    |                                                                           |                                                                                                                                                               |
-| Shell linting           | [ShellCheck](https://www.shellcheck.net/)                                          |                                                                           |                                                                                                                                                               |
-| TypeScript linting      | [ESLint](https://eslint.org/) + [TypeScript ESLint](https://typescript-eslint.io/) | Widely adopted, highly configurable, catches bugs and enforces code style | [Prettier](https://prettier.io): if you only need code formatting                                                                                             |
-| Dockerfile linting      | [hadolint](https://github.com/hadolint/hadolint)                                   |                                                                           |                                                                                                                                                               |
-| Accessibility           | [WAVE](https://wave.webaim.org/)                                                   |                                                                           |                                                                                                                                                               |
+## Formatting
+
+| Language | Default tool | Why? | Alternatives |
+| --- | --- | --- | --- |
+| General | [Prettier](https://prettier.io) | Widely adopted, opinionated, supports many languages | [Biome](https://biomejs.dev/) / [dprint](https://dprint.dev/) |
+| Python | [Ruff](https://docs.astral.sh/ruff/), via [`ruff format`](https://docs.astral.sh/ruff/formatter/) | Fast, Black-compatible, same tool as linter | |
+
+Formatting alternatives:
+
+- Biome: Rust-based, but fewer languages supported
+- dprint: Rust-based, opt-in approach to add languages
+
+## Linting
+
+| Language | Default tool | Why? | Alternatives |
+| --- | --- | --- | --- |
+| Python | [Ruff](https://docs.astral.sh/ruff/), via [`ruff check`](https://docs.astral.sh/ruff/linter/) | Rust-based, faster replacement for isort and Flake8 | |
+| Dockerfile | [hadolint](https://github.com/hadolint/hadolint) | | |
+| JavaScript | [ESLint](https://eslint.org/) | Widely adopted, highly configurable, catches bugs and enforces code style | |
+| Markdown | [markdownlint](https://github.com/DavidAnson/markdownlint) | Widely used | |
+| Ruby | [RuboCop](https://rubocop.org/) | | |
+| Shell | [ShellCheck](https://www.shellcheck.net/) | | |
+| TypeScript | [ESLint](https://eslint.org/) + [TypeScript ESLint](https://typescript-eslint.io/) | Widely adopted, highly configurable, catches bugs and enforces code style | |
