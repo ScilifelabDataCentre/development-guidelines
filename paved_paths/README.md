@@ -22,18 +22,18 @@ We do not necessarily aim to migrate all existing tools to use these defaults, t
 
 The table below contains all areas currently covered by our paved path. Each area is covered by a separate subdirectory; Go to the directory's README to see which defaults and alternatives there are, as well as the rationale behind the decisions. Some of the areas also have more elaborate explanations and motivations, usually covered by separate files.
 
-| Area                                   | Directory                                       | Covers                                              |
-| -------------------------------------- | ----------------------------------------------- | --------------------------------------------------- |
-| Languages                              | [languages](./languages/)                       | Programming languages                               |
-| Web development                        | [web_development](./web_development/)           | Frameworks and tools for web applications (**WIP**) |
-| Desktop application development        | [desktop_applications](./desktop_applications/) | Tools for creating desktop applications             |
-| Linting & static analysis              | [linting](./linting/)                           | Formatting, linting, and code quality tools         |
-| Testing                                | [testing](./testing/)                           | Automated testing and quality assurance             |
-| Databases                              | [databases](./databases/)                       | Different database options depending on purpose     |
-| Data storage                           | [data_storage](./data_storage/)                 | Data storage options (**WIP**)                      |
-| Deployment of server-side applications | [deployments](./deployments/)                   | Tool options for working with kubernetes            |
-| Observability                          | [observability](./observability/)               | Logging, metrics, traces, and analytics             |
-| Productivity tools                     | [productivity_tools](./productivity_tools/)     | Project tracking and team collaboration             |
+| Area                                   | Directory                                           | Covers                                              |
+| -------------------------------------- | --------------------------------------------------- | --------------------------------------------------- |
+| Languages                              | [languages](./languages/)                           | Programming languages                               |
+| Web development                        | [web_development](./web_development/)               | Frameworks and tools for web applications (**WIP**) |
+| Desktop application development        | [desktop_applications](./desktop_applications/)     | Tools for creating desktop applications             |
+| Formatting & linting                   | [formatting_and_linting](./formatting_and_linting/) | Formatting and linting tools                        |
+| Testing                                | [testing](./testing/)                               | Automated testing and quality assurance             |
+| Databases                              | [databases](./databases/)                           | Different database options depending on purpose     |
+| Data storage                           | [data_storage](./data_storage/)                     | Data storage options (**WIP**)                      |
+| Deployment of server-side applications | [deployments](./deployments/)                       | Tool options for working with kubernetes            |
+| Observability                          | [observability](./observability/)                   | Logging, metrics, traces, and analytics             |
+| Productivity tools                     | [productivity_tools](./productivity_tools/)         | Project tracking and team collaboration             |
 
 ## How to propose updates
 
