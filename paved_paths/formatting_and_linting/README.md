@@ -4,7 +4,12 @@ last_reviewed: 2026-12-18
 
 # Formatting & linting
 
-The following formatting and linting tools are best used in combination with IDE plugins, git hooks, e.g. via [pre-commit](https://pre-commit.com/) or [husky](https://typicode.github.io/husky/) and with CI/CD pipelines.
+> [!TIP]
+> Run the tools on this page in:
+>
+> - your IDE (via plugins)
+> - git hooks (e.g. via [pre-commit](https://pre-commit.com/) or [husky](https://typicode.github.io/husky/))
+> - CI/CD pipelines
 
 ## Formatting
 
