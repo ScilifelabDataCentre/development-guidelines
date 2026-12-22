@@ -2,7 +2,7 @@
 // Extends the custom preset defined in data-centre-template
 {
   "extends": [
-    "github>ScilifelabDataCentre/data-centre-template//.config/renovate/default.jsonc#v1.1.2",
+    "github>ScilifelabDataCentre/data-centre-template//.config/renovate/default.jsonc#v2.0.0",
   ],
   "customManagers": [
     // Custom manager to track changes in the upstream ADR template
