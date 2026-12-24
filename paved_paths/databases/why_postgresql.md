@@ -1,108 +1,90 @@
 ---
-last_reviewed: 2025-09-01
+last_reviewed: 2026-12-16
 ---
 
-# Why PostgreSQL should be the default database choice even for document-oriented workloads
+# Why PostgreSQL (including for document-style data)
 
-This document explains why PostgreSQL should not only be considered as _the "go-to" choice for a relational database_, but also a serious option for document-oriented workloads.
+PostgreSQL is the default database for DC projects.
+This applies to relational data and, in most cases, to document-oriented workloads as well.
 
 ## TL;DR
 
 1. **Relational workload**: use PostgreSQL.
-2. **Document-oriented workload**: use PostgreSQL unless:
-   - you are absolutely certain that your data model is devoid of relationships and will remain so.
-   - write throughput demands exceed PostgreSQL’s capabilities.
-   - highly flexible schema evolution is a core requirement.
-3. **Other**: assess your needs thoroughly and establish a complete data schema before referring to the [comparison table](./README.md).
+2. **Document-oriented workfload**: use PostgreSQL, unless:
+   - your data has no relationships to other entities, and you are confident it never will, **or**
+   - you need write throughput or high scalability beyond PostgreSQL's capabilities.
+3. **Anything else**: First assess your needs and work out your data model, then consult the [comparison table](./README.md).
 
-## PostgreSQL: the gold standard for databases
+## Why PostgreSQL by default
 
-PostgreSQL has earned its reputation as a premier relational database for several reasons:
+- **Reliability**: fully ACID-compliant, so data stays consistent across transactions.
+- **Ecosystem**: a mature, active open-source project with extensive documentation and extensions such as [PostGIS](https://postgis.net/) (spatial data) and [pg_partman](https://github.com/pgpartman/pg_partman) (table partitioning).
+- **Performance**: [advanced indexing](https://www.postgresql.org/docs/current/indexes.html) and [parallel query](https://www.postgresql.org/docs/current/parallel-query.html) execution handle complex workloads well.
+- **Scale**: scales vertically and with read replicas to very large systems, such as [GitLab](https://docs.gitlab.com/development/architecture/). Horizontal write scaling (sharding) is not built in and requires an extension such as [Citus](https://github.com/citusdata/citus).
+- **Open source**: uses a [permissive OSI-approved licence](https://www.postgresql.org/about/licence/), unlike [MongoDB](https://www.mongodb.com/legal/licensing/community-edition), whose [SSPL](https://opensource.org/blog/the-sspl-is-not-an-open-source-license) is not OSI-approved.
+- **Django**: PostgreSQL has an official Django backend, and Django provides PostgreSQL-specific fields and lookups, including `JSONField` queries.
 
-- **Reliability**: PostgreSQL is fully ACID-compliant, ensuring data integrity and consistency across all transactions. This adherence to core database principles makes it a trustworthy option for mission-critical applications.
-- **Scalability**: PostgreSQL supports both vertical and horizontal scaling, accommodating everything from small applications to systems serving millions of users, such as [GitLab](https://docs.gitlab.com/development/architecture/) and Instagram, ensuring that performance needs are met as projects grow.
-- **Community and ecosystem**: As a mature open-source DBMS, PostgreSQL benefits from a very active and global community. This ensures continuous development, extensive documentation, and a rich ecosystem of tools and extensions like [PostGIS](https://postgis.net/), which provides geographic information capabilities for spatial data management, and [pg_partman](https://github.com/pgpartman/pg_partman), which help manage table partitioning to efficiently handle large datasets.
-- **Performance**: PostgreSQL also benefits from [advanced indexing](https://www.postgresql.org/docs/current/indexes.html) and [parallel query](https://www.postgresql.org/docs/current/parallel-query.html) execution to deliver high performance in complex workload situations.
-- **Open source**: Unlike DBMSs with restrictive licences (MongoDB, Elasticsearch, InfluxDB), PostgreSQL is fully open source.
+## Storing documents in PostgreSQL
 
-## Handling document-oriented workloads in PostgreSQL
+A [document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) stores self-contained, often JSON-like, records whose shape can vary from one record to the next.
+Typical examples are webhook payloads, user preferences, catalogue attributes and content metadata.
 
-A [document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) stores data as self-contained documents (often JSON-like) that encapsulate a record and its nested fields.
-It emphasises flexible schema (documents in the same collection/table may differ) and tends to model relationships via embedding rather than normalisation.
-Typical uses include webhook payloads, user preferences, catalogue attributes, and content metadata.
+Such data rarely exists in isolation: a webhook payload belongs to a user, and a catalogue entry belongs to an order.
+PostgreSQL lets you keep the flexible part as a document and the relationships as ordinary tables and foreign keys, in the same database.
 
-Developers often lean toward MongoDB to manage unstructured or semi-structured data, which is arguably the flagship of NoSQL DBMSs.
-However, scenarios in which data has no relational aspects at all are very uncommon.
-While document stores are well suited for high-throughput writes and straightforward document retrieval, workloads that require cross-entity relationships, joins, or complex aggregations are typically better served by relational databases with document capabilities such as PostgreSQL.
-In these cases, PostgreSQL can often deliver close enough or superior performance compared to pure document stores.
-For detailed benchmarks and performance comparison, see [Postgres VS Mongo: Performance Comparison for Semi-Structured Data](https://astordev.github.io/articles/postgres-mongo-performance/), [EnterpriseDB’s comparison](https://www.enterprisedb.com/blog/comparison-mongodb-vs-postgresql), and [MinervaDB joins comparison](https://minervadb.com/mongodb-vs-postgresql-postgres-joins/), but bear in mind that database benchmarks are heavily impacted by the data types involved, the database configuration, optimisation, and deployment as well as the hardware it ran on.
+### JSON vs JSONB
 
-PostgreSQL natively supports formats like `JSON`, `JSONB`, and `bytea`, which make it well‑suited for document‑oriented applications involving semi‑structured and unstructured data while maintaining its relational strengths.
-Consolidating both relational and document capabilities within PostgreSQL reduces the complexity of adopting additional technologies:
+| Type    | Storage                                                     | Use when                                                                      |
+| ------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `JSONB` | Decomposed binary; key order and whitespace are not kept    | You query, filter, index or aggregate inside the document (the default).      |
+| `JSON`  | Exact text of the input, including key order and whitespace | You only store and return the original payload, and must preserve it exactly. |
 
-- Reduces operational complexity (one engine to provision, monitor, back up, and secure).
-- Provides end-to-end ACID transactions across both relational tables and embedded documents (`JSONB`).
-- Simplifies access control, disaster recovery, and backup/restore with a single toolchain.
-- Avoids data duplication and consistency drift between a relational store and a separate document store.
-- Enables powerful analytics with standard SQL across both structured columns and JSON fields.
+Binary files such as PDFs or images are not documents in this sense.
+Store them in object storage, or in a `bytea` column if they are small, and keep only references and metadata in your tables.
+
+### Indexing and querying
+
+- **Indexing**: `JSONB` supports [GIN indexes](https://www.postgresql.org/docs/current/datatype-json.html#JSON-INDEXING) for key and containment queries. You can also put a B-tree index on a single extracted field, for example `((data->>'email'))`.
+- **Querying**: [operators](https://www.postgresql.org/docs/current/functions-json.html) such as `->`, `->>`, `@>` and `?`, together with SQL/JSON path functions such as `jsonb_path_query`, let you filter and aggregate inside documents and join the results to relational tables.
+- **Design matters**: performance depends on document shape and on having the right indexes. Fields you filter on often are usually better as regular columns.
+
+### Why one database is better than two
+
+Keeping relational and document data in the same PostgreSQL instance:
+
+- means one system to provision, monitor, back up and secure,
+- gives ACID transactions that span both tables and documents,
+- avoids duplicating data and keeping two stores in sync,
+- allows standard SQL across both structured columns and JSON fields.
 
 Examples:
 
-- Storing third‑party webhook payloads in `JSONB` alongside relational references to users/entities.
-- Modelling user preferences or feature flags as JSON without schema churn while keeping core relations normalised.
-- Capturing audit trails or enrichment metadata as JSON while joining to relational entities for reporting.
+- Third-party webhook payloads in a `JSONB` column, with foreign keys to the related users or entities.
+- User preferences or feature flags as JSON, while the core entities stay normalised.
+- Audit trails or enrichment metadata as JSON, joined to relational entities for reporting.
 
-### JSON/JSONB (and bytea) in PostgreSQL
+## When a document database is the better fit
 
-PostgreSQL’s `JSON`, `JSONB`, and `bytea` data types are designed for efficient storage and querying of semi-structured and unstructured data.
+A dedicated document database such as MongoDB can be the better choice when:
 
-- `JSON` (text): preserves whitespace and key order, and stores the exact input. Prefer when you rarely query inside the document and mostly store/return the original payload.
-- `JSONB` (binary): stored in a decomposed binary form with canonical ordering. Prefer for frequent querying/filtering/aggregation within documents.
-- `bytea`: opaque binary. Prefer for blobs (e.g. PDFs, images) when you do not query inside the content in PostgreSQL.
+- write volume is very high and needs to be spread across many nodes (for example real-time event or log ingestion),
+- the data is a large number of independent documents that are always read and written whole, with no cross-entity queries.
 
-Notable features include:
+These situations are uncommon in DC workloads.
+The flexibility of a schema-less design also tends to cost more once relationships and cross-entity queries appear, which they usually do.
 
-- **Indexing**: `JSONB` supports `GIN` and `GiST` indexes for keys/values and containment queries.
-- **Rich querying**: specific operators and functions (e.g. `->`, `->>`, `#>`, `@>`, `?`, and `jsonb_path_query`) enable deep searches and aggregations.
-- **Performance**: `JSONB` optimises storage and read operations for many workloads, but performance always depends on data shape and indexes, so design matters.
-- **Tooling and extensions**: extensions such as [ZSON](https://github.com/postgrespro/zson) and [jsquery](https://github.com/postgrespro/jsquery) further enhance compression and query capabilities for JSON documents.
+Benchmarks depend heavily on data shape, configuration and hardware, so treat them as indicative only.
+For comparisons, see [Postgres vs Mongo: performance comparison for semi-structured data](https://astordev.github.io/articles/postgres-mongo-performance/), [EnterpriseDB's comparison](https://www.enterprisedb.com/blog/comparison-mongodb-vs-postgresql) and [MinervaDB's joins comparison](https://minervadb.com/mongodb-vs-postgresql-postgres-joins/).
 
-### MongoDB vs PostgreSQL
+| Feature                | PostgreSQL                                       | MongoDB                                     |
+| ---------------------- | ------------------------------------------------ | ------------------------------------------- |
+| **Data model**         | Relational and document (`JSONB`)                | Document                                    |
+| **Query language**     | SQL with JSON operators and SQL/JSON path        | MongoDB Query Language                      |
+| **Schema enforcement** | Strong (types, constraints); flexible in `JSONB` | Flexible (optional schema validation)       |
+| **Main index types**   | B-tree, GIN, GiST, BRIN                          | Single, compound, multikey, wildcard        |
+| **Horizontal scaling** | Read replicas; sharding through extensions       | Built-in sharding                           |
 
-Many document databases like MongoDB use storage engines (such as WiredTiger) that offer transactions and indexing similar to traditional relational databases.
-In PostgreSQL, these features are built in and work seamlessly with both regular tables and JSONB documents.
+## Recommendation
 
-**PostgreSQL as a hybrid relational and document store vs. NoSQL databases using relational DB under the hood**
-
-```mermaid
-flowchart BT
-  subgraph NOSQL["NoSQL Database"]
-    C["Query layer (schema-less API)"] --> E["Relational storage engine (e.g., WiredTiger) ACID transactions, indexing"]
-    D["Document storage"] --> E
-  end
-
-  subgraph PG["PostgreSQL"]
-    A["Relational schema"] <--> B["JSONB/Document storage"]
-  end
-```
-
-| Feature                | PostgreSQL                                     | MongoDB                                     |
-| ---------------------- | ---------------------------------------------- | ------------------------------------------- |
-| **Data model**         | Relational + document (`JSON/JSONB`)           | Document                                    |
-| **Query language**     | SQL + JSON operators/functions                 | MongoDB Query Language                      |
-| **Schema enforcement** | Strong (constraints/types), optional for JSONB | Flexible (schema-less, optional validation) |
-| **Main index types**   | B-tree, GIN/GiST (also for JSONB), BRIN        | Single, compound, multikey, wildcard        |
-| **Scalability**        | Vertical, horizontal via sharding/replication  | Strong horizontal sharding                  |
-
-## When to use document-oriented databases
-
-A document-oriented database, like MongoDB, can be advantageous in scenarios requiring very high write throughput, deeply nested JSON structures, or highly flexible, schema‑less data (e.g. real‑time logging systems, highly dynamic data models).
-However, these situations tend to be less common in the workloads that DC typically addresses.
-
-The **key takeaway** here is: _the early benefits of a schema‑less approach can diminish once non‑anticipated relational data and cross‑entity queries become central. At that point, a relational engine like PostgreSQL often becomes the more suitable choice_.
-
-## Conclusion and recommendation
-
-By adopting PostgreSQL as the standard DBMS for DC projects, we focus on a versatile and high‑performing DBMS that excels in both relational and document‑oriented workloads which also has an official backend for Django.
-By combining powerful features like `JSON`/`JSONB` support, advanced indexing, and extensibility with the reliability of full ACID compliance, it is a unified solution for most of our use cases until our data models stabilise and data types and shapes become clearer.
-More restrictive by design, alternative DBMSs should only be considered for specific and well‑identified needs where PostgreSQL is not the best fit.
+Use PostgreSQL for new DC projects, including those with document-style data, which goes in `JSONB` columns.
+Choose a different database only for a specific, identified need that PostgreSQL cannot meet, and record that decision in an [architecture decision record](../../adrs/README.md).
